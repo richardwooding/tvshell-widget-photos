@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Preview: mounts the built widget (../dist/index.js) at every manifest
+     size with a fake ctx and generated photos. Serve the repo root over
+     http (e.g. `npx vite preview` or `python3 -m http.server`) and open
+     /preview/. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark; --tv-text: #fff; --tv-muted: rgb(255 255 255 / 68%);
+    --tv-font: system-ui, sans-serif; --tv-gap: 4cqmin; --tv-accent: #4af; }
+  body { margin: 0; padding: 16px; background: #1b2a4a; font-family: var(--tv-font); color: var(--tv-text);
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .card { position: relative; background: rgb(11 16 32 / 55%); border-radius: 16px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%); container-type: size; }
+  .label { position: absolute; top: -14px; left: 0; font: 11px monospace; color: #9ab; }
+  .wrap { position: relative; padding-top: 16px; }
+</style>
+</head>
+<body>
+<script type="module">
+  import widget from "../dist/index.js";
+
+  const CELL_W = 1360 / 24, CELL_H = 768 / 14;
+  const colours = ["#e76f51", "#2a9d8f", "#e9c46a", "#264653", "#8ab17d", "#f4a261"];
+
+  function photoBlob(i) {
+    const c = document.createElement("canvas");
+    c.width = 1600; c.height = i % 3 === 2 ? 1600 : 1000;
+    const g = c.getContext("2d");
+    const grad = g.createLinearGradient(0, 0, c.width, c.height);
+    grad.addColorStop(0, colours[i % colours.length]);
+    grad.addColorStop(1, colours[(i + 2) % colours.length]);
+    g.fillStyle = grad; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "rgb(255 255 255 / 60%)"; g.font = "bold 300px sans-serif";
+    g.fillText(String(i), 80, 360);
+    return new Promise((r) => c.toBlob(r, "image/jpeg", 0.8));
+  }
+
+  const titles = ["Sunrise over Muizenberg", "Table Mountain from Bloubergstrand, late afternoon light over the bay", "Penguins at Boulders", "Kalk Bay harbour"];
+  const feed = `<?xml version="1.0"?><rss version="2.0"><channel>${titles
+    .map((t, i) => `<item><title>${t}</title><enclosure url="https://photos.example.org/${i}.jpg" type="image/jpeg"/></item>`)
+    .join("")}</channel></rss>`;
+
+  function ctxFor(size, settings) {
+    return {
+      id: "io.github.richardwooding.photos", instanceId: "p", settings, theme: { accent: "#4af" },
+      size, interactive: false,
+      onSettings: () => () => {}, onSize: () => () => {}, onFocus: () => () => {}, onEnter: () => () => {},
+      onExit: () => () => {}, onKey: () => () => {}, onVisibility: () => () => {}, exit() {},
+      asset: (p) => p,
+      async fetch(url) {
+        if (url.endsWith(".xml")) return new Response(feed, { headers: { "content-type": "application/rss+xml" } });
+        const i = Number(url.match(/(\d+)\.jpg$/)?.[1] ?? 0);
+        return new Response(await photoBlob(i), { headers: { "content-type": "image/jpeg" } });
+      },
+    };
+  }
+
+  const cases = [
+    ...[[8, 6], [6, 4], [12, 8], [24, 14]].map(([w, h]) => ({ w, h, s: { sources: "https://photos.example.org/feed.xml", showCaption: true, shuffle: false, seconds: 5 } })),
+    { w: 6, h: 4, s: { sources: "https://photos.example.org/feed.xml", fit: "contain", shuffle: false, showCaption: true, seconds: 5 }, note: "contain" },
+    { w: 6, h: 4, s: {}, note: "empty" },
+    { w: 8, h: 6, s: { sources: "https://photos.example.org/cdn-feed" }, note: "cdn", cdn: true },
+  ];
+  for (const c of cases) {
+    const wrap = document.createElement("div"); wrap.className = "wrap";
+    const label = document.createElement("div"); label.className = "label";
+    label.textContent = `${c.w}×${c.h} ${c.note ?? ""}`;
+    const card = document.createElement("div"); card.className = "card";
+    const px = { w: Math.round(c.w * CELL_W - 12), h: Math.round(c.h * CELL_H - 12) };
+    card.style.width = px.w + "px"; card.style.height = px.h + "px";
+    wrap.append(label, card); document.body.append(wrap);
+    const root = document.createElement("div"); root.style.cssText = "width:100%;height:100%";
+    card.append(root);
+    const ctx = ctxFor({ w: c.w, h: c.h, px }, c.s);
+    if (c.cdn) ctx.fetch = async () => new Response(feed.replaceAll("photos.example.org", "live.staticflickr.com"), { headers: { "content-type": "application/rss+xml" } });
+    widget.mount(root, ctx);
+  }
+</script>
+</body>
+</html>

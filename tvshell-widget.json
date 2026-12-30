@@ -1,25 +1,36 @@
 {
-  "id": "io.github.your-name.weather",
-  "name": "Weather",
+  "id": "io.github.richardwooding.photos",
+  "name": "Photo frame",
   "version": "0.1.0",
-  "description": "Current temperature from Open-Meteo (no API key needed).",
-  "author": "Your Name",
-  "homepage": "https://github.com/your-name/tvshell-widget-weather",
+  "description": "A crossfading slideshow of photos from image links and photo feeds (RSS or Atom).",
+  "author": "Richard Wooding",
+  "homepage": "https://github.com/richardwooding/tvshell-widget-photos",
   "entry": "dist/index.js",
-  "sizes": [{ "w": 6, "h": 3 }, { "w": 4, "h": 3 }],
+  "sizes": [{ "w": 8, "h": 6 }, { "w": 6, "h": 4 }, { "w": 12, "h": 8 }, { "w": 24, "h": 14 }],
   "interactive": false,
-  "minRefreshSeconds": 600,
   "permissions": {
-    "hosts": ["api.open-meteo.com"]
+    "settingsHosts": ["sources"]
   },
   "settings": {
     "type": "object",
-    "required": ["latitude", "longitude"],
+    "required": ["sources"],
     "properties": {
-      "place": { "type": "string", "title": "Place name", "default": "Cape Town" },
-      "latitude": { "type": "number", "title": "Latitude", "default": -33.92, "minimum": -90, "maximum": 90 },
-      "longitude": { "type": "number", "title": "Longitude", "default": 18.42, "minimum": -180, "maximum": 180 },
-      "units": { "type": "string", "title": "Units", "enum": ["celsius", "fahrenheit"], "default": "celsius" }
+      "sources": {
+        "type": "string",
+        "format": "textarea",
+        "title": "Photos",
+        "description": "One https link per line: an image, or a photo feed (RSS or Atom, such as a Flickr public feed). Images must come from the same sites as the links above; add an image host's address on its own line to allow it, e.g. https://live.staticflickr.com/"
+      },
+      "seconds": { "type": "integer", "title": "Seconds per photo", "default": 20, "minimum": 5 },
+      "fit": {
+        "type": "string",
+        "title": "Fit",
+        "description": "cover fills the tile and crops; contain shows the whole photo",
+        "enum": ["cover", "contain"],
+        "default": "cover"
+      },
+      "shuffle": { "type": "boolean", "title": "Shuffle", "default": true },
+      "showCaption": { "type": "boolean", "title": "Show caption", "description": "The photo's title from the feed", "default": false }
     }
   }
 }

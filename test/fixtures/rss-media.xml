@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Tide &amp; Light — a photo blog</title>
+    <link>https://photos.example.org/</link>
+    <description>Pictures from the coast</description>
+    <item>
+      <title>Sunrise over Muizenberg</title>
+      <link>https://photos.example.org/2026/12/sunrise</link>
+      <media:content url="https://photos.example.org/img/sunrise-2048.jpg" medium="image" width="2048" height="1365"/>
+      <media:thumbnail url="https://photos.example.org/img/sunrise-thumb.jpg"/>
+      <enclosure url="https://photos.example.org/img/sunrise-enc.jpg" type="image/jpeg" length="123"/>
+    </item>
+    <item>
+      <title>Waves (video)</title>
+      <media:group>
+        <media:content url="https://photos.example.org/video/waves.mp4" type="video/mp4" medium="video"/>
+        <media:thumbnail url="https://photos.example.org/img/waves-poster.jpg" width="1280" height="720"/>
+      </media:group>
+    </item>
+    <item>
+      <title>Kalk Bay harbour</title>
+      <enclosure url="http://photos.example.org/img/kalk-bay.webp" type="image/webp" length="4567"/>
+      <enclosure url="https://photos.example.org/audio/gulls.mp3" type="audio/mpeg" length="890"/>
+    </item>
+    <item>
+      <title><![CDATA[Fishing boats <em>at dawn</em>]]></title>
+      <description>&lt;p&gt;Early start today.&lt;/p&gt;&lt;p&gt;&lt;img src="/img/boats.jpg" alt="Boats" onerror="alert(1)"&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>From the CDN</title>
+      <content:encoded><![CDATA[<figure><img src="https://cdn.example.net/u/2026/lighthouse.png" alt=""></figure>]]></content:encoded>
+    </item>
+    <item>
+      <title>Just words</title>
+      <description>No pictures in this one.</description>
+    </item>
+  </channel>
+</rss>

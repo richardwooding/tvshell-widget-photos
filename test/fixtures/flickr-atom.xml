@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/elements/1.1/"
+      xmlns:flickr="urn:flickr:user"
+      xmlns:media="http://search.yahoo.com/mrss/">
+  <title>Uploads from someone</title>
+  <link rel="self" href="https://www.flickr.com/services/feeds/photos_public.gne?id=12345678@N00&amp;format=atom" />
+  <link rel="alternate" type="text/html" href="https://www.flickr.com/photos/someone/"/>
+  <id>tag:flickr.com,2005:/photos/public/1234567</id>
+  <updated>2026-12-28T17:41:02Z</updated>
+  <generator uri="https://www.flickr.com/">Flickr</generator>
+  <entry>
+    <title>Table Mountain from Bloubergstrand</title>
+    <link rel="alternate" type="text/html" href="https://www.flickr.com/photos/someone/54100000001/"/>
+    <id>tag:flickr.com,2005:/photo/54100000001</id>
+    <published>2026-12-28T17:41:02Z</published>
+    <updated>2026-12-28T17:41:02Z</updated>
+    <flickr:date_taken>2026-12-27T19:12:44-08:00</flickr:date_taken>
+    <dc:date.Taken>2026-12-27T19:12:44-08:00</dc:date.Taken>
+    <content type="html">&lt;p&gt;&lt;a href=&quot;https://www.flickr.com/people/someone/&quot;&gt;someone&lt;/a&gt; posted a photo:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.flickr.com/photos/someone/54100000001/&quot; title=&quot;Table Mountain from Bloubergstrand&quot;&gt;&lt;img src=&quot;https://live.staticflickr.com/65535/54100000001_abcdef0123_m.jpg&quot; width=&quot;240&quot; height=&quot;160&quot; alt=&quot;Table Mountain from Bloubergstrand&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>someone</name>
+      <uri>https://www.flickr.com/people/someone/</uri>
+    </author>
+    <link rel="enclosure" type="image/jpeg" href="https://live.staticflickr.com/65535/54100000001_abcdef0123_b.jpg" />
+    <category term="capetown" scheme="https://www.flickr.com/photos/tags/" />
+  </entry>
+  <entry>
+    <title>Penguins at Boulders</title>
+    <link rel="alternate" type="text/html" href="https://www.flickr.com/photos/someone/54100000002/"/>
+    <id>tag:flickr.com,2005:/photo/54100000002</id>
+    <published>2026-12-27T09:02:10Z</published>
+    <updated>2026-12-27T09:02:10Z</updated>
+    <content type="html">&lt;p&gt;&lt;a href=&quot;https://www.flickr.com/photos/someone/54100000002/&quot;&gt;&lt;img src=&quot;https://live.staticflickr.com/65535/54100000002_0123abcdef_m.jpg&quot; width=&quot;240&quot; height=&quot;180&quot; alt=&quot;Penguins at Boulders&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <link rel="enclosure" type="image/jpeg" href="https://live.staticflickr.com/65535/54100000002_0123abcdef_b.jpg" />
+  </entry>
+  <entry>
+    <title>Old one with only a thumbnail in the content</title>
+    <id>tag:flickr.com,2005:/photo/54100000003</id>
+    <updated>2026-12-26T09:02:10Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p><img src="https://live.staticflickr.com/65535/54100000003_feedface00_m.jpg" alt=""/></p></div></content>
+  </entry>
+</feed>
