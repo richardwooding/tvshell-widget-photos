@@ -97,14 +97,43 @@ function isMedia(el: Element, name: string): boolean {
   );
 }
 
+/**
+ * The largest candidate in an img srcset ("a.jpg 480w, b.jpg 960w" or
+ * "a.jpg 1x, b.jpg 2x"), or null. Feeds often put a small thumbnail in src
+ * and bigger sizes in srcset; a TV wants the big one.
+ */
+export function largestSrcset(srcset: string | null): string | null {
+  if (!srcset) return null;
+  let best: string | null = null;
+  let bestSize = 0;
+  for (const part of srcset.split(",")) {
+    const [url, desc = "1x"] = part.trim().split(/\s+/);
+    if (!url) continue;
+    const m = /^(\d+(?:\.\d+)?)([wx])$/.exec(desc);
+    if (!m) continue;
+    // Compare widths and densities on one scale (1x ≈ 1000px).
+    const size = m[2] === "w" ? Number(m[1]) : Number(m[1]) * 1000;
+    if (size > bestSize) {
+      best = url;
+      bestSize = size;
+    }
+  }
+  return best;
+}
+
+function imgUrl(img: Element): string | null {
+  return largestSrcset(img.getAttribute("srcset")) ?? img.getAttribute("src");
+}
+
 function firstImgInHtml(container: Element): string | null {
   // Atom type="xhtml" content has real child elements.
   const direct = descendants(container).find((e) => e.localName === "img");
-  if (direct) return direct.getAttribute("src");
+  if (direct) return imgUrl(direct);
   const html = container.textContent ?? "";
   if (!html.includes("<")) return null;
   const doc = new DOMParser().parseFromString(html, "text/html");
-  return doc.querySelector("img[src]")?.getAttribute("src") ?? null;
+  const img = doc.querySelector("img[src], img[srcset]");
+  return img ? imgUrl(img) : null;
 }
 
 function childText(item: Element, name: string): string {

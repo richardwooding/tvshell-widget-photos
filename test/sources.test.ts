@@ -6,6 +6,7 @@ import {
   extractFeedPhotos,
   filterByHost,
   isBareHost,
+  largestSrcset,
   loadSources,
   normaliseLine,
   sourceUrls,
@@ -158,5 +159,21 @@ describe("loadSources", () => {
       return response("nope", "text/plain", 404);
     });
     expect(r).toEqual({ photos: [], skippedHosts: [], failed: 2 });
+  });
+});
+
+describe("larger images from srcset", () => {
+  it("picks the widest or densest candidate", () => {
+    expect(largestSrcset("a.jpg 300w, b.jpg 960w, c.jpg 640w")).toBe("b.jpg");
+    expect(largestSrcset("a.jpg 1.5x, b.jpg 2x")).toBe("b.jpg");
+    expect(largestSrcset("")).toBeNull();
+    expect(largestSrcset("a.jpg big")).toBeNull();
+  });
+
+  it("uses the big image from a Wikimedia-style description", () => {
+    const rss = `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title><item><title>Fog</title>
+      <description>&lt;img src="https://thumb.example.org/300px-fog.jpg" srcset="https://thumb.example.org/450px-fog.jpg 1.5x, https://thumb.example.org/960px-fog.jpg 2x" width="300"&gt;</description>
+      </item></channel></rss>`;
+    expect(extractFeedPhotos(rss, "https://example.org/feed")![0].url).toBe("https://thumb.example.org/960px-fog.jpg");
   });
 });
